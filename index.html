@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>מאמן הוכחות AI</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+<style>
+body { background:#f0f4f8; font-family:sans-serif; }
+.card { @apply bg-white rounded-xl shadow-md p-6 mb-6; }
+textarea { @apply w-full p-3 border border-gray-300 rounded-lg resize-none; direction:rtl; }
+img#preview { max-height:200px; border-radius:8px; display:none; }
+</style>
+</head>
+<body class="p-6">
+
+<div class="max-w-4xl mx-auto">
+
+  <div id="login-screen" class="card">
+    <h2 class="text-xl font-bold mb-4">ברוכים הבאים למאמן ההוכחות</h2>
+    <input id="username" type="text" placeholder="שם משתמש" class="mb-3 w-full p-2 border rounded">
+    <input id="password" type="password" placeholder="סיסמה" class="mb-3 w-full p-2 border rounded">
+    <div class="flex gap-3">
+      <button class="bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-500 flex-1" onclick="login()">כניסה</button>
+      <button class="bg-gray-200 text-gray-800 py-2 px-4 rounded hover:bg-gray-300 flex-1" onclick="register()">הרשמה</button>
+    </div>
+    <div id="login-feedback" class="mt-2 text-sm text-red-600"></div>
+  </div>
+
+  <div id="app-screen" style="display:none">
+
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-2">שאלה חדשה</h3>
+      <div class="mb-3">
+        <label class="block mb-1 font-medium">העלה תמונה של השאלה:</label>
+        <input type="file" id="file-input" accept="image/*">
+        <img id="preview" class="mt-2">
+        <button id="btn-extract" class="bg-indigo-600 text-white py-2 px-4 rounded mt-2 hidden" onclick="extractFromImage()">חלץ שאלה מהתמונה</button>
+      </div>
+      <div class="mb-3">
+        <label class="block mb-1 font-medium">או הקלד ידנית:</label>
+        <textarea id="manual-input" placeholder="הקלד כאן את השאלה"></textarea>
+      </div>
+      <button class="bg-indigo-600 text-white py-2 px-4 rounded w-full" onclick="startProof()">התחל הוכחה</button>
+    </div>
+
+    <div id="proof-section" class="card" style="display:none">
+      <h3 class="text-lg font-semibold mb-2">טבלת הוכחות</h3>
+      <div id="problem-text" class="mb-3 text-gray-800"></div>
+      <table class="w-full border-collapse">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="border p-2">#</th>
+            <th class="border p-2">טענה</th>
+            <th class="border p-2">נימוק</th>
+            <th class="border p-2">סטטוס</th>
+          </tr>
+        </thead>
+        <tbody id="steps-body">
+          <tr><td colspan="4" class="text-center p-4">לא נכתבו צעדים עדיין</td></tr>
+        </tbody>
+      </table>
+      <div class="flex gap-2 mt-3">
+        <input id="inp-claim" placeholder="טענה" class="flex-1 p-2 border rounded">
+        <input id="inp-reason" placeholder="נימוק" class="flex-1 p-2 border rounded">
+        <button class="bg-indigo-600 text-white py-2 px-4 rounded" onclick="addStep()">+</button>
+      </div>
+      <div class="flex gap-2 mt-3">
+        <button class="bg-gray-200 py-2 px-4 rounded" onclick="checkStep()">בדוק צעד עם AI</button>
+        <button class="bg-gray-200 py-2 px-4 rounded" onclick="getHint()">קבל רמז</button>
+        <button class="bg-gray-200 py-2 px-4 rounded" onclick="showSolution()">הצג פתרון</button>
+      </div>
+      <div id="feedback" class="mt-3 p-2 bg-yellow-50 rounded"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "server.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "app.js", "use": "@vercel/static" }
+  ],
+  "rewrites": [
+    { "source": "/register", "destination": "/server.js" },
+    { "source": "/login", "destination": "/server.js" },
+    { "source": "/ocr", "destination": "/server.js" },
+    { "source": "/check", "destination": "/server.js" }
+  ]
+}
